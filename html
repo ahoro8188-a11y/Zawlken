@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zawlken | House of Authentic Mizo Puan</title>
+<meta name="description" content="Authentic Mizo puan from Aizawl, Mizoram. Online orders, shipped worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ox:#3a1613; --ox2:#240c0a;
+  --ivory:#f6f0e4; --ivory2:#ece2cf;
+  --gold:#c29a55; --gold-l:#e6cb92;
+  --forest:#1d2d23; --forest2:#131f18;
+  --sand:#d9c4a0;
+  --ink:#17100d;
+  --terra:#b5502f;
+  --muted:#7c6a58;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --noise:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .08  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--ivory);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.01em}
+em{font-style:italic}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;color:var(--gold)}
+
+/* grain */
+.grain{position:relative;isolation:isolate}
+.grain::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--noise);opacity:var(--g,.2);mix-blend-mode:multiply}
+.grain.lt::before{mix-blend-mode:soft-light;opacity:var(--g,.55)}
+
+/* progress + draft tag */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-l));z-index:80}
+.tag{position:fixed;left:12px;bottom:12px;z-index:70;background:rgba(23,16,13,.85);color:#d8c9b3;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;color:var(--ivory);transition:background .4s,color .4s,box-shadow .4s}
+.hd.solid{background:rgba(246,240,228,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 rgba(23,16,13,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .4s}
+.hd.solid .nav{height:64px}
+.logo{font-family:var(--serif);font-size:30px;letter-spacing:.22em;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;opacity:.7;margin-top:5px}
+nav{display:flex;align-items:center;gap:34px}
+nav a{font-size:11px;letter-spacing:.24em;text-transform:uppercase;position:relative}
+nav a:not(.pill)::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:currentColor;transition:width .4s var(--ease)}
+nav a:not(.pill):hover::after{width:100%}
+.pill{border:1px solid currentColor;padding:11px 20px;border-radius:99px;transition:.3s}
+.pill:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+@media(max-width:760px){nav a.hs{display:none}.logo{font-size:24px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 32px;background:var(--gold);color:var(--ink);font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);border-radius:99px;transition:.35s var(--ease);cursor:pointer;font-family:var(--sans)}
+.btn span{transition:transform .35s var(--ease)}
+.btn:hover{background:transparent;color:var(--gold-l)}
+.btn:hover span{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:inherit;border-color:rgba(246,240,228,.5)}
+.btn.ghost:hover{border-color:var(--gold-l);color:var(--gold-l)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.btn.dark:hover{background:transparent;color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ================= TEXTILE ================= */
+.cloth{position:relative;width:100%;aspect-ratio:3/4.3;background-color:var(--c1,#333);box-shadow:0 30px 50px -18px rgba(0,0,0,.55),0 6px 14px rgba(0,0,0,.25)}
+.cloth::before{content:"";position:absolute;left:-7px;right:-7px;top:-9px;height:9px;border-radius:5px;background:linear-gradient(#f0d9a0,#b08a47 60%,#7f5f26);z-index:3;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.cloth::after{content:"";position:absolute;left:0;right:0;bottom:-17px;height:17px;background:repeating-linear-gradient(90deg,var(--fr,#e9dcc3) 0 1.5px,transparent 1.5px 4.5px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);opacity:.85}
+.cloth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+   repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),
+   repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),
+   linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,255,255,.10) 10%,rgba(0,0,0,.20) 26%,rgba(255,255,255,.13) 44%,rgba(0,0,0,.24) 62%,rgba(255,255,255,.10) 79%,rgba(0,0,0,.36)),
+   linear-gradient(180deg,rgba(0,0,0,.35),transparent 14%,transparent 82%,rgba(0,0,0,.28))}
+.orn{position:absolute;left:0;right:0}
+.sway{transform-origin:50% 0;animation:sway var(--t,8s) ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+
+/* patterns */
+.t-stripe{--c1:#f1e9da;background-image:repeating-linear-gradient(180deg,#f1e9da 0 9%,#16100d 9% 11%,#a3201f 11% 15%,#1f5a3a 15% 16.5%,#f1e9da 16.5% 26%,#16100d 26% 28%,#a3201f 28% 32%,#1f5a3a 32% 33.5%)}
+.t-night{--c1:#211822;--fr:#cdbfc9;background-image:linear-gradient(#211822,#211822)}
+.orn-d{bottom:13%;height:22%;background:
+  linear-gradient(135deg,transparent 42%,#efe6ee 42% 58%,transparent 58%) 0 0/30px 30px,
+  linear-gradient(45deg,transparent 42%,#efe6ee 42% 58%,transparent 58%) 0 0/30px 30px;
+  border-top:2px solid #efe6ee;border-bottom:2px solid #efe6ee}
+.orn-d::after{content:"";position:absolute;left:0;right:0;top:-12px;height:2px;background:#efe6ee;opacity:.7}
+.t-brown{--c1:#6a3630;--fr:#d9b78b;background-image:linear-gradient(#6a3630,#6a3630)}
+.orn-l{top:60%;height:5%;border-top:3px solid var(--gold-l);border-bottom:2px solid var(--gold-l)}
+.orn-l::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 26px);height:2px;background:var(--gold-l);opacity:.8}
+.t-green{--c1:#214a34;--fr:#e1d4b6;background-image:repeating-linear-gradient(180deg,#214a34 0 7%,#f1e6cf 7% 7.8%,#214a34 7.8% 15%,#c29a55 15% 16%)}
+.t-wine{--c1:#7a1f27;--fr:#e6cdb0;background-image:repeating-linear-gradient(180deg,#7a1f27 0 12%,#16100d 12% 13.5%,#7a1f27 13.5% 24%,#e6cb92 24% 25%)}
+
+/* ================= HERO ================= */
+.hero{min-height:100svh;color:var(--ivory);background:radial-gradient(60% 70% at 78% 38%,#64281f 0,transparent 70%),var(--ox);--g:.6;display:flex;align-items:center;overflow:hidden}
+.hero .wrap{display:grid;gap:30px;align-items:center;width:100%;padding-top:110px;padding-bottom:70px}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(58px,11vw,150px);margin:22px 0 26px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln span{display:block;transform:translateY(108%);animation:up 1.2s var(--ease) forwards;animation-delay:var(--d)}
+.hero h1 em{color:var(--gold-l)}
+@keyframes up{to{transform:none}}
+.hero .lead{max-width:420px;font-size:17px;opacity:.82;margin-bottom:38px;opacity:0;animation:fade 1.2s var(--ease) .9s forwards}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade 1.2s var(--ease) 1.1s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .meta{display:flex;gap:26px;margin-top:46px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;flex-wrap:wrap}
+.stage{position:relative;height:min(62vh,560px)}
+.hc{position:absolute}
+.hc.c1{left:2%;top:12%;width:31%}
+.hc.c2{left:36%;top:0;width:33%}
+.hc.c3{left:72%;top:18%;width:27%}
+.glow{position:absolute;left:50%;top:50%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(194,154,85,.28),transparent);filter:blur(10px)}
+@media(max-width:899px){.stage{height:380px;margin-top:20px}}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--gold-l),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:899px){.cue{display:none}}
+
+/* ================= MARQUEE ================= */
+.marq{background:var(--gold);color:var(--ink);padding:26px 0;overflow:hidden;--g:.25}
+.marq .row{display:flex;gap:46px;white-space:nowrap;width:max-content;font-family:var(--serif);font-size:clamp(44px,8vw,104px);line-height:1.1;will-change:transform;align-items:center}
+.marq .row.o{-webkit-text-stroke:1.2px var(--ink);color:transparent;margin-top:6px}
+.marq i{font-style:normal;font-size:.5em}
+
+/* ================= COLLECTIONS ================= */
+.coll{background:var(--ivory);padding:130px 0 150px;--g:.18}
+.coll .head{display:grid;gap:18px;margin-bottom:90px;max-width:720px}
+.coll h2{font-size:clamp(44px,7vw,92px)}
+.coll h2 em{color:var(--terra)}
+.coll .head p{max-width:460px;color:var(--muted)}
+.grid{display:grid;gap:70px 34px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr);gap:34px}.item:nth-child(even){margin-top:90px}}
+.item .num{font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--gold);margin-bottom:22px;display:block}
+.item h3{font-size:34px;margin:44px 0 6px}
+.item p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.item .more{font-size:11px;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;display:inline-block;transition:.3s}
+.item .more:hover{color:var(--terra);border-color:var(--terra)}
+.item .par{transition:transform .0s}
+.item .cloth{transition:transform .8s var(--ease)}
+.item:hover .cloth{transform:translateY(-10px)}
+@media(max-width:899px){.item h3{font-size:28px;margin-top:38px}}
+
+/* ================= HOW TO ORDER (sticky) ================= */
+.order{background:var(--forest);color:var(--ivory);padding:120px 0;--g:.55}
+.og{display:grid;gap:50px}
+@media(min-width:900px){.og{grid-template-columns:1fr 1fr;gap:80px}.stick{position:sticky;top:130px;align-self:start}}
+.stick h2{font-size:clamp(42px,6vw,78px);margin:18px 0 30px}
+.stick h2 em{color:var(--gold-l)}
+.bignum{font-family:var(--serif);font-size:clamp(120px,20vw,260px);line-height:.85;color:transparent;-webkit-text-stroke:1.2px var(--gold);transition:opacity .4s}
+.bignum.swap{opacity:0}
+.st{padding:34px 0;border-top:1px solid rgba(246,240,228,.18)}
+@media(min-width:900px){.st{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s var(--ease)}.st.on{opacity:1}}
+.st .n{font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.st h3{font-size:clamp(34px,4.5vw,54px);margin-bottom:12px}
+.st p{max-width:400px;opacity:.78}
+
+/* ================= COMMUNITY ================= */
+.comm{background:var(--sand);color:var(--ink);padding:130px 0;text-align:center;--g:.3}
+.comm h2{font-size:clamp(44px,7.5vw,104px);max-width:960px;margin:20px auto 22px}
+.comm h2 em{color:var(--ox)}
+.comm .sub{max-width:480px;margin:0 auto 70px}
+.stats{display:grid;gap:34px;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto 60px}
+.stats div{border-top:1px solid rgba(23,16,13,.4);padding-top:24px}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,8vw,104px);line-height:1}
+.stats span{font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+.comm .eyebrow{color:var(--ox)}
+
+/* ================= SIZE ================= */
+.size{background:var(--ink);color:var(--ivory);padding:130px 0;--g:.6}
+.sg{display:grid;gap:60px;align-items:start}
+@media(min-width:900px){.sg{grid-template-columns:1fr 1fr;gap:90px}}
+.size h2{font-size:clamp(44px,6.5vw,88px);margin:18px 0 22px}
+.size h2 em{color:var(--gold-l)}
+.size .lead{max-width:440px;opacity:.8;margin-bottom:34px}
+.policy{border:1px solid rgba(230,203,146,.4);border-radius:16px;padding:22px 24px;display:flex;gap:16px}
+.policy b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--gold-l);display:block;margin-bottom:4px;line-height:1.1}
+.policy p{font-size:14px;opacity:.75}
+.ticket{background:var(--ivory);color:var(--ink);border-radius:20px;padding:34px;position:relative;box-shadow:0 40px 70px -20px rgba(0,0,0,.6)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:28px;height:28px;border-radius:50%;background:var(--ink)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.ticket label{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:400}
+.ticket input{width:100%;padding:14px 0;border:0;border-bottom:1px solid #cdbda0;background:transparent;font-family:var(--serif);font-size:34px;color:var(--ink);margin-bottom:26px;border-radius:0}
+.ticket input:focus{outline:none;border-color:var(--terra)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.result{border-top:1px dashed #b9a784;margin:6px -34px 26px;padding:22px 34px 0;display:flex;justify-content:space-between;align-items:baseline}
+.result span{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.result b{font-family:var(--serif);font-weight:400;font-size:54px;color:var(--ox);line-height:1}
+.ticket .btn{width:100%;justify-content:center}
+.ticket .note{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+/* ================= FOOTER ================= */
+footer{background:var(--ox);color:var(--ivory);padding:100px 0 0;overflow:hidden;--g:.6}
+.fg{display:grid;gap:40px;margin-bottom:70px}
+@media(min-width:800px){.fg{grid-template-columns:1.4fr 1fr 1fr}}
+footer h3{font-size:42px;max-width:360px}
+footer h3 em{color:var(--gold-l)}
+footer ul{list-style:none}
+footer li{margin-bottom:10px}
+footer li a{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.8;transition:.3s}
+footer li a:hover{opacity:1;color:var(--gold-l)}
+footer .t{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:block}
+.word{font-family:var(--serif);font-size:clamp(70px,22vw,330px);line-height:.78;letter-spacing:.04em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(230,203,146,.55);margin-bottom:-.12em;white-space:nowrap}
+.copy{position:relative;z-index:2;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;padding:0 0 24px;background:linear-gradient(transparent,var(--ox) 70%)}
+
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .sway,.cue i{animation:none}
+  .hero h1 .ln span{transform:none;animation:none}
+  .hero .lead,.hero .btns{opacity:1;animation:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="tag">Concept draft</div>
+
+<header class="hd" id="hd">
+  <div class="wrap nav">
+    <a href="#top" class="logo">ZAWLKEN<small>House of Mizo Puan</small></a>
+    <nav>
+      <a href="#collections" class="hs">Shop</a>
+      <a href="#order" class="hs">Order</a>
+      <a href="#size" class="hs">Size guide</a>
+      <a href="https://www.instagram.com/zawlken" target="_blank" rel="noopener" class="pill">Shop now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero grain lt">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Aizawl, Mizoram &nbsp;·&nbsp; Online orders</p>
+      <h1>
+        <span class="ln"><span style="--d:.15s">Authentic</span></span>
+        <span class="ln"><span style="--d:.3s"><em>Mizo puan,</em></span></span>
+        <span class="ln"><span style="--d:.45s">woven with pride.</span></span>
+      </h1>
+      <p class="lead">Traditional Mizo puan from the House of Zawlken. Chosen with care, shipped to you anywhere in the world.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">Shop the collection <span>→</span></a>
+        <a class="btn ghost" href="#size">Find your size</a>
+      </div>
+      <div class="meta"><span>Ships worldwide</span><span>Rentals available</span></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="hc c1" data-speed="-.06"><div class="cloth t-night sway" data-orn="d" style="--t:9s"></div></div>
+      <div class="hc c2" data-speed=".05"><div class="cloth t-stripe sway" style="--t:7s"></div></div>
+      <div class="hc c3" data-speed="-.1"><div class="cloth t-brown sway" data-orn="l" style="--t:10s"></div></div>
+    </div>
+  </div>
+  <div class="cue"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marq grain" aria-hidden="true">
+  <div class="row" id="r1">
+    <span>New Collection</span><i>✦</i><span>Restock</span><i>✦</i><span>Zawlken Rental</span><i>✦</i><span>Story Sale</span><i>✦</i><span>New Collection</span><i>✦</i><span>Restock</span><i>✦</i><span>Zawlken Rental</span><i>✦</i><span>Story Sale</span>
+  </div>
+  <div class="row o" id="r2">
+    <span>Mizo Puan</span><i>✦</i><span>Aizawl</span><i>✦</i><span>Mizoram</span><i>✦</i><span>Ships Worldwide</span><i>✦</i><span>Mizo Puan</span><i>✦</i><span>Aizawl</span><i>✦</i><span>Mizoram</span><i>✦</i><span>Ships Worldwide</span>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="coll grain" id="collections">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">The collections</p>
+      <h2 class="rv" style="--d:.1s">Timeless style, <em>made to be worn.</em></h2>
+      <p class="rv" style="--d:.2s">New drops, restocks and live sales appear on our Instagram first. Tap through to claim yours.</p>
+    </div>
+    <div class="grid">
+      <article class="item rv">
+        <span class="num">01</span>
+        <div class="par" data-speed=".03"><div class="cloth t-stripe" data-orn=""></div></div>
+        <h3>New Collection</h3><p>Our latest puan designs.</p>
+        <a class="more" href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">View</a>
+      </article>
+      <article class="item rv" style="--d:.12s">
+        <span class="num">02</span>
+        <div class="par" data-speed="-.03"><div class="cloth t-night" data-orn="d"></div></div>
+        <h3>Restock</h3><p>Sold-out favourites, back for a while.</p>
+        <a class="more" href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">View</a>
+      </article>
+      <article class="item rv" style="--d:.24s">
+        <span class="num">03</span>
+        <div class="par" data-speed=".03"><div class="cloth t-wine"></div></div>
+        <h3>Zawlken Rental</h3><p>Wear it for your special day.</p>
+        <a class="more" href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">Ask about rentals</a>
+      </article>
+      <article class="item rv" style="--d:.36s">
+        <span class="num">04</span>
+        <div class="par" data-speed="-.03"><div class="cloth t-green"></div></div>
+        <h3>Story Sale</h3><p>Live in Stories. First come, first served.</p>
+        <a class="more" href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">Watch Stories</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="order grain lt" id="order">
+  <div class="wrap og">
+    <div class="stick">
+      <p class="eyebrow">How to order</p>
+      <h2>Four steps, <em>all on Instagram.</em></h2>
+      <div class="bignum" id="bn">01</div>
+    </div>
+    <div>
+      <article class="st on" data-n="01"><p class="n">STEP 01</p><h3>Pick your puan</h3><p>Browse the collections and our Stories for the piece you love.</p></article>
+      <article class="st" data-n="02"><p class="n">STEP 02</p><h3>Share your size</h3><p>Use the size guide below and send us your waist and length in inches.</p></article>
+      <article class="st" data-n="03"><p class="n">STEP 03</p><h3>Confirm and pay</h3><p>Message us on Instagram to confirm your order and payment.</p></article>
+      <article class="st" data-n="04"><p class="n">STEP 04</p><h3>We ship to you</h3><p>Delivered anywhere in India, or across the world.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="comm grain">
+  <div class="wrap">
+    <p class="eyebrow rv">Our community</p>
+    <h2 class="rv" style="--d:.1s">Sharing Mizo puan <em>with the world.</em></h2>
+    <p class="sub rv" style="--d:.2s">Follow along for new drops, behind-the-scenes and sale announcements.</p>
+    <div class="stats">
+      <div class="rv"><b data-count="62" data-suffix="K">0</b><span>Followers</span></div>
+      <div class="rv" style="--d:.12s"><b data-count="3355">0</b><span>Posts</span></div>
+      <div class="rv" style="--d:.24s"><b>Global</b><span>Shipping</span></div>
+    </div>
+    <a class="btn dark rv" href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">Follow @zawlken <span>→</span></a>
+  </div>
+</section>
+
+<!-- SIZE -->
+<section class="size grain lt" id="size">
+  <div class="wrap sg">
+    <div>
+      <p class="eyebrow rv">Size guide</p>
+      <h2 class="rv" style="--d:.1s">Measure twice, <em>order once.</em></h2>
+      <p class="lead rv" style="--d:.2s">Our sizes are in inches. When we say <b style="font-weight:500">64/44</b>, it means a waist of 64 inches and a length of 44 inches.</p>
+      <div class="policy rv" style="--d:.3s">
+        <span style="font-size:22px">⚠</span>
+        <div><b>No returns, refunds or exchanges</b><p>Please double-check your size before you confirm your order.</p></div>
+      </div>
+    </div>
+    <div class="ticket rv" style="--d:.15s">
+      <div class="row2">
+        <div><label for="w">Waist (in)</label><input id="w" type="number" inputmode="decimal" placeholder="64"></div>
+        <div><label for="l">Length (in)</label><input id="l" type="number" inputmode="decimal" placeholder="44"></div>
+      </div>
+      <div class="result"><span>Your size</span><b id="res">—</b></div>
+      <a class="btn dark" href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">Message us on Instagram <span>→</span></a>
+      <p class="note">Send this size in your DM.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="grain lt">
+  <div class="wrap">
+    <div class="fg">
+      <h3>Mizo puan, <em>from Aizawl to you.</em></h3>
+      <div><span class="t">Explore</span><ul>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#order">How to order</a></li>
+        <li><a href="#size">Size guide</a></li></ul></div>
+      <div><span class="t">Connect</span><ul>
+        <li><a href="https://www.instagram.com/zawlken" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a>Aizawl, Mizoram, India</a></li></ul></div>
+    </div>
+  </div>
+  <div class="word" aria-hidden="true">ZAWLKEN</div>
+  <p class="copy">© <span id="yr"></span> Zawlken. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // textile layers
+  document.querySelectorAll('.cloth').forEach(function(c){
+    var o=c.getAttribute('data-orn');
+    if(o){var i=document.createElement('i');i.className='orn orn-'+o;c.appendChild(i);}
+    var s=document.createElement('b');s.className='sh';c.appendChild(s);
+  });
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  // counters
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return; cio.unobserve(e.target);
+    var el=e.target,to=+el.dataset.count,suf=el.dataset.suffix||'',t0=null,d=1800;
+    if(reduce){el.textContent=to.toLocaleString()+suf;return;}
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1),v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=v.toLocaleString()+suf;if(p<1)requestAnimationFrame(f);}
+    requestAnimationFrame(f);
+  })},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+
+  // sticky steps
+  var bn=document.getElementById('bn'),steps=[].slice.call(document.querySelectorAll('.st'));
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    steps.forEach(function(s){s.classList.remove('on');});
+    e.target.classList.add('on');
+    var n=e.target.dataset.n;
+    if(bn.textContent!==n){bn.classList.add('swap');setTimeout(function(){bn.textContent=n;bn.classList.remove('swap');},220);}
+  })},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){sio.observe(s);});
+
+  // scroll-linked effects
+  var hd=document.getElementById('hd'),bar=document.getElementById('bar');
+  var par=[].slice.call(document.querySelectorAll('[data-speed]'));
+  var r1=document.getElementById('r1'),r2=document.getElementById('r2'),mq=document.querySelector('.marq');
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    var y=window.scrollY,vh=window.innerHeight;
+    var max=document.documentElement.scrollHeight-vh;
+    bar.style.width=(max>0?y/max*100:0)+'%';
+    hd.classList.toggle('solid',y>60);
+    if(reduce)return;
+    par.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.bottom<-200||r.top>vh+200)return;
+      var off=(r.top+r.height/2-vh/2)*parseFloat(el.dataset.speed);
+      el.style.transform='translate3d(0,'+off.toFixed(1)+'px,0)';
+    });
+    var m=mq.getBoundingClientRect();
+    var p=Math.min(Math.max((vh-m.top)/(vh+m.height),0),1);
+    var s1=Math.max(r1.scrollWidth-window.innerWidth,0),s2=Math.max(r2.scrollWidth-window.innerWidth,0);
+    r1.style.transform='translate3d('+(-p*s1).toFixed(1)+'px,0,0)';
+    r2.style.transform='translate3d('+(-(1-p)*s2).toFixed(1)+'px,0,0)';
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  frame();
+
+  // size helper
+  var w=document.getElementById('w'),l=document.getElementById('l'),res=document.getElementById('res');
+  function upd(){var a=parseFloat(w.value),b=parseFloat(l.value);res.textContent=(a>0&&b>0)?(a+'/'+b):'—';}
+  w.addEventListener('input',upd);l.addEventListener('input',upd);
+})();
+</script>
+</body>
+</html>
